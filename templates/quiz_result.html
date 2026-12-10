@@ -1,0 +1,48 @@
+{#
+  quiz_result.html : 회차 결과 화면 (/quiz/result)
+
+  app.py 의 quiz_result() 함수에서 전달받는 값:
+    round_number : 몇 회차 결과인지
+    feedback     : 마지막 문제의 채점 결과
+    total        : 이번 회차 문제 수
+    score        : 맞힌 개수
+    wrong_words  : 틀린 단어 리스트  예) ["dog", "school"]
+    word_book    : 단어장 (틀린 단어의 뜻을 보여 주려고 전달)
+#}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>결과 - 영어 단어 퀴즈</title>
+</head>
+<body>
+    <h1>📋 {{ round_number }}회차 결과</h1>
+
+    {# 마지막 문제는 풀자마자 이 화면으로 오기 때문에, 그 채점 결과를 여기서 보여 준다 #}
+    {% if feedback %}
+        <p>{{ feedback }}</p>
+    {% endif %}
+
+    <p><strong>{{ total }}문제 중 {{ score }}개 정답!</strong></p>
+
+    {#
+      {% if wrong_words %} : 리스트가 비어 있지 않으면 참
+      → 콘솔 버전의  if len(wrong_words) > 0:  과 같은 뜻
+    #}
+    {% if wrong_words %}
+        <h2>오답 체크</h2>
+        <ul>
+            {# 틀린 단어를 하나씩 꺼내서 "단어: 뜻" 으로 보여 준다 #}
+            {% for word in wrong_words %}
+                <li>{{ word }}: {{ word_book[word] }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>🎉 모두 맞혔어요!</p>
+    {% endif %}
+
+    {# /quiz/start 로 가면 세션이 새로 준비되어 문제 순서도 새로 섞인다 #}
+    <a href="/quiz/start">처음부터 다시</a> |
+    <a href="/">처음으로</a>
+</body>
+</html>

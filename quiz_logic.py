@@ -8,8 +8,8 @@ word_book = {
     "school": "학교"
 }
 
-def make_questions(word):
-    questions = list(word)
+def make_questions(words):
+    questions = list(words)
     random.shuffle(questions)
     return questions
 

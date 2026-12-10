@@ -1,12 +1,4 @@
-from quiz_logic import word_book, make_questions, check_answers
-
-word_book = {
-    "apple": "사과",
-    "dog": "개",
-    "book": "책",
-    "water": "물",
-    "school": "학교",
-}
+from quiz_logic import word_book, make_questions, check_answer
 
 print("=== 영어 단어 퀴즈 ===")
 
@@ -24,7 +16,7 @@ while len(questions) > 0:
     for word in questions:
         answer = input(f"{word}는 무슨 뜻일까요? ")
         
-        if check_answers(word, answer):
+        if check_answer(word, answer):
             print("정답입니다.")
             score = score + 1
         else:
