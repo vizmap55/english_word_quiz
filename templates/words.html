@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>단어장 - 영어 단어 퀴즈</title>
+</head>
+<body>
+    <h1>단어장</h1>
+    <ul>
+        {% for word in word_book %}
+            <li>{{ word }}: {{ word_book[word] }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/">처음으로</a>
+</body>
+</html>

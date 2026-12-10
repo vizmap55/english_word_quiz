@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>연습 문제 - 영어 단어 퀴즈</title>
+</head>
+<body>
+    <h1>연습 문제</h1>
+    <p><strong>{{ word }}</strong>의 뜻은 무엇일까요?</p>
+
+    <form method="post" action="/practice">
+        <input type="hidden" name="word" value="{{ word }}">
+        <input type="text" name="answer" placeholder="뜻을 입력하세요" autofocus required>
+        <button type="submit">제출</button>
+    </form>
+
+    <a href="/">처음으로</a>
+</body>
+</html>
