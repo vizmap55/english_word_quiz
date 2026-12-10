@@ -1,4 +1,4 @@
-import random
+from quiz_logic import word_book, make_questions, check_answers
 
 word_book = {
     "apple": "사과",
@@ -17,14 +17,14 @@ while len(questions) > 0:
     print()
     print(f"[{round_number}회차] {len(questions)}문제")
     
-    random.shuffle(questions)
+    questions = make_questions(questions)
     score = 0
     wrong_words = []
     
     for word in questions:
         answer = input(f"{word}는 무슨 뜻일까요? ")
         
-        if answer == word_book[word]:
+        if check_answers(word, answer):
             print("정답입니다.")
             score = score + 1
         else:

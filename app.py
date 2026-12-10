@@ -1,16 +1,8 @@
 from flask import Flask, render_template, request
+from quiz_logic import word_book, check_answer
 import random
 
 app = Flask(__name__)
-
-
-word_book = {
-    "apple": "사과",
-    "dog": "개",
-    "book": "책",
-    "water": "물",
-    "school": "학교",
-}
 
 
 @app.route("/")
