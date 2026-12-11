@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>영어 단어 퀴즈</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <h1>영어 단어 퀴즈</h1>
     <p>랜덤으로 나오는 영어 단어의 뜻을 맞혀 보세요!</p>
     <p>총 {{ word_count }}개의 단어가 준비되어 있어요.</p>
-    <p><a href="/quiz/start">🚀 퀴즈 시작!</a></p>
-    <a href="/words">단어장 보기</a> |
+    <p><a href="/quiz/start">퀴즈 시작!</a></p>
+    <a href="/words">단어장 보기</a>
     <a href="/practice">연습 문제 풀기</a>
 </body>
 </html>

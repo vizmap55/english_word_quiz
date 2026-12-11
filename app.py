@@ -96,6 +96,9 @@ def quiz():
 def quiz_result():
     if "questions" not in session:
         return redirect(url_for("quiz_start"))
+    
+    if session["current"] < len(session["questions"]):
+        return redirect(url_for("quiz"))
 
     feedback = session.pop("feedback", None)
 
@@ -108,6 +111,27 @@ def quiz_result():
         word_book=word_book,
         feedback=feedback,
     )
+    
+
+@app.route("/quiz/next")
+def quiz_next():
+    if "questions" not in session:
+        return redirect(url_for("quiz_start"))
+    
+    if session["current"] < len(session["questions"]):
+        return redirect(url_for("quiz"))
+    
+    wrong_words = session["wrong_words"]
+    if len(wrong_words) == 0:
+        return redirect(url_for("quiz_result"))
+    
+    session["questions"] = make_questions(wrong_words)
+    session["current"] = 0
+    session["score"] = 0
+    session["wrong_words"] = []
+    session["round"] = session["round"] + 1
+    
+    return redirect(url_for("quiz"))
 
 
 @app.route("/about")
